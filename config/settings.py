@@ -32,8 +32,15 @@ SECRET_KEY = "django-insecure-uy67pabfm4(c@x)mp*!g6%9)4%^k8+8c*pvq_2h=%$bd-*)f=w
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ["herokuapp.com",]
+ALLOWED_HOSTS = [
+    '127.0.0.1',
+    'localhost',
+    'music-blog-app.herokuapp.com',
+]
 
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.herokuapp.com',
+]
 
 # Application definition
 
@@ -62,10 +69,11 @@ ROOT_URLCONF = "config.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
+                "django.template.context_processors.debug",
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
@@ -80,14 +88,23 @@ WSGI_APPLICATION = "config.wsgi.application"
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-if "DATABASE_URL" in os.environ:
+DATABASE_URL = os.environ.get('DATABASE_URL')
+
+if DATABASE_URL:
     DATABASES = {
-        "default": dj_database_url.parse(
-            os.environ.get("DATABASE_URL"),
+        'default': dj_database_url.parse(
+            DATABASE_URL,
             conn_max_age=600,
             ssl_require=True,
         )
     }
+    DATABASES['default']['OPTIONS'] = {
+        'connect_timeout': 15,
+        'sslmode': 'require',
+    }
+else:
+    raise RuntimeError('DATABASE_URL environment variable is not set.')
+
 
 
 # Password validation
@@ -126,8 +143,11 @@ USE_TZ = True
 
 
 STATIC_URL = "static/"
+STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+LOGIN_REDIRECT_URL = 'home'
+LOGOUT_REDIRECT_URL = 'home'
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration

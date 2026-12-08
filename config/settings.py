@@ -35,7 +35,7 @@ DEBUG = False
 ALLOWED_HOSTS = [
     '127.0.0.1',
     'localhost',
-    'music-blog-app.herokuapp.com',
+    'music-blog-app-daa16a143c8e.herokuapp.com',
 ]
 
 CSRF_TRUSTED_ORIGINS = [

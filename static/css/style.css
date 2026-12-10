@@ -1,3 +1,17 @@
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.04em;
+}
+
+h2, h3 {
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 0.02em;
+}
+
 .album-cover-card {
     aspect-ratio: 1 / 1;
     object-fit: cover;

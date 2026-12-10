@@ -36,15 +36,7 @@
       <i class="fa-solid fa-plus me-1"></i>Write a Review
     </a>
   </li>
-  <li class="nav-item">
-    <span class="navbar-text me-2">Hi, {{ user.username }}</span>
-  </li>
-  <li class="nav-item">
-    <form method="post" action="{% url 'logout' %}" class="d-inline">
-      {% csrf_token %}
-      <button type="submit" class="btn btn-outline-light btn-sm">Log Out</button>
-    </form>
-  </li>
+
 {% else %}
   <li class="nav-item">
     <a class="nav-link" href="{% url 'login' %}">Log In</a>

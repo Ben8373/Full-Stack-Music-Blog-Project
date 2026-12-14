@@ -9,10 +9,9 @@ from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib import messages
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, UpdateView, DeleteView
-
 from .models import Review, Genre, Comment
 from .forms import ReviewForm
-
+from reviews.services import fetch_discogs_cover_url
 
 def home(request):
     reviews = Review.objects.select_related('author', 'genre').all()

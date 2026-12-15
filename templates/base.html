@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
@@ -82,11 +83,26 @@
        {% endblock %}
     </main>
 
-    <footer class="site-footer">
-        <div class="container site-footer__inner">
-            <small>&copy; 2026 Music Blog &mdash; Built with love and Django</small>
-        </div>
-    </footer>
+<footer class="site-footer">
+   <div class="container site-footer__inner">
+    <small>&copy; {% now "Y" %} Music Blog &mdash; Built with love and Django</small>
+
+    <div class="footer-social" aria-label="Social media links">
+      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+      </a>
+      <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+        <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+      </a>
+      <a href="https://soundcloud.com" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud">
+        <i class="fa-brands fa-soundcloud" aria-hidden="true"></i>
+      </a>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+</footer>
 <script>
       (() => {
         const toggle = document.querySelector(".nav-toggle");

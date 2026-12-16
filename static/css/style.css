@@ -568,3 +568,8 @@ h3 {
   background-color: var(--banner-bg, inherit);
 }
 
+.banner {
+  border-top: 1px solid var(--border, rgba(245, 241, 236, 0.25));
+  border-bottom: 1px solid var(--border, rgba(245, 241, 236, 0.25));
+}
+
